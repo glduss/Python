@@ -15,6 +15,8 @@ LEVELS = 20                      # 소리 크기를 몇 단계로 나눌까
 DUTY_TABLE = [10, 12, 15, 19, 23, 28, 35, 43, 52, 65, 79, 98, 120, 148, 182, 224, 275, 338, 416, 512]
 BEEP_MS = 500
 REST_MS = 500
+BEEP_MS_DISTANCE = 200
+REST_MS_DISTANCE = 200
 
 MAX_DUTY = 512
 
@@ -33,7 +35,7 @@ def get_distance_cm():           # 교재 5-3 _2 와 같은 함수 : 못 읽으�
 
 def distance_level(cm):
     # 가까울수록 큰 단계 : NEAR_CM 이하 -> 20, FAR_CM 이상 -> 1
-    level = (NEAR_CM - cm) * LEVELS // (NEAR_CM - FAR_CM) + 1
+    level = (cm - NEAR_CM) * (LEVELS - 1) // (FAR_CM - NEAR_CM) + 1
     return max(1, min(LEVELS, int(level)))
 
 def beep(duty):
@@ -42,8 +44,9 @@ def beep(duty):
     buzzer.duty(0)
     time.sleep_ms(REST_MS)
 
-def beep_a():
+def beep_distance():
     buzzer.duty(MAX_DUTY)
+    
 
 level = 20                       # 처음 단계 (못 읽어도 소리 나게)
 last_look = time.ticks_ms()
@@ -53,12 +56,12 @@ try:
         cm = get_distance_cm()
         if cm >= 60:
             level = distance_level(cm)
-            duty = MAX_DUTY
+            duty = DUTY_TABLE[-1]
             now = time.ticks_ms()
             gap = time.ticks_diff(now, last_look)
             last_look = now
             print("거리", int(cm), "cm -> 단계", level, "-> duty", duty, "| 센서를 다시 보기까지", gap, "ms")
-            beep_a()
+            beep_distance()
         if cm < 60 and cm != 0:                              # 0 은 못 읽은 것 : 이전 단계를 그대로 쓴다
             level = distance_level(cm)
             duty = DUTY_TABLE[level - 1]
