@@ -2,22 +2,22 @@ from machine import Timer                       # machine 에서 부품 도구(�
 
 # 인터럽트가 세우는 깃발 : 시간 단위마다 하나씩
 ms = 0                           # 켠 뒤 지난 ms (인터럽트만 올린다)
-flag_10 = False
-flag_50 = False
-flag_100 = False
-flag_500 = False
+flag_10ms = False
+flag_50ms = False
+flag_100ms = False
+flag_500ms = False
 
 def tick(t):                     # 1 ms 마다 저절로 불린다
-    global ms, flag_10, flag_50, flag_100, flag_500  # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
+    global ms, flag_10ms, flag_50ms, flag_100ms, flag_500ms  # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
     ms += 1
     if ms % 10 == 0:
-        flag_10 = True
+        flag_10ms = True
     if ms % 50 == 0:
-        flag_50 = True
+        flag_50ms = True
     if ms % 100 == 0:
-        flag_100 = True
+        flag_100ms = True
     if ms % 500 == 0:
-        flag_500 = True          # 깃발만 세우고 바로 빠져나간다
+        flag_500ms = True          # 깃발만 세우고 바로 빠져나간다
 
 count_10 = 0
 count_50 = 0
@@ -32,17 +32,17 @@ tmr.init(period=1, mode=Timer.PERIODIC, callback=tick)
 try:
     while ms < 5005:             # 5초 동안 깃발이 몇 번 서는지 센다 (5000 ms 에 서는 마지막 깃발까지 받도록 5 ms 더)
         # 메인은 깃발이 서 있는지만 본다. 내리고 나서 일을 한다
-        if flag_10:
-            flag_10 = False
+        if flag_10ms:
+            flag_10ms = False
             count_10 += 1
-        if flag_50:
-            flag_50 = False
+        if flag_50ms:
+            flag_50ms = False
             count_50 += 1
-        if flag_100:
-            flag_100 = False
+        if flag_100ms:
+            flag_100ms = False
             count_100 += 1
-        if flag_500:
-            flag_500 = False
+        if flag_500ms:
+            flag_500ms = False
             count_500 += 1
             print("0.5초 깃발", count_500, "번째")
 finally:                                        # 끝날 때 꼭 실행된다 : 부저와 타이머를 정리한다

@@ -37,16 +37,16 @@ school_bell = [
 
 # ---- 인터럽트 깃발 : 알람 ----
 ms = 0
-flag_10 = False
-flag_500 = False
+flag_10ms = False
+flag_500ms = False
 
 def tick(t):
-    global ms, flag_10, flag_500                # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
+    global ms, flag_10ms, flag_500ms                # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
     ms += 1
     if ms % 10 == 0:
-        flag_10 = True
+        flag_10ms = True
     if ms % 500 == 0:
-        flag_500 = True
+        flag_500ms = True
 
 def get_distance_cm():           # 교재 5-3 _2 와 같은 함수 : 못 읽으면 0
     trigger.value(0)                            # value(0) : 끈 상태에서 시작
@@ -86,8 +86,8 @@ tmr.init(period=1, mode=Timer.PERIODIC, callback=tick)
 
 try:
     while True:
-        if flag_10:                              # 10 ms : 음을 넘기고, 소리 크기를 주고, 소리를 끈 틈에 거리를 잰다
-            flag_10 = False
+        if flag_10ms:                              # 10 ms : 음을 넘기고, 소리 크기를 주고, 소리를 끈 틈에 거리를 잰다
+            flag_10ms = False
             name, length = school_bell[idx]
             t = ms - note_start                  # 이 음이 시작하고 지난 ms
             if t >= length * EIGHTH_MS:          # 자리가 끝났다 -> 다음 음으로 (끝까지 가면 처음부터 다시)
@@ -111,8 +111,8 @@ try:
                         duty = DUTY_TABLE[level]
             else:
                 buzzer.duty(duty)               # duty() 메서드 : 소리 크기를 정한다 (켜짐)
-        if flag_500:                             # 500 ms : 어디쯤인지 쉘에 찍는다
-            flag_500 = False
+        if flag_500ms:                             # 500 ms : 어디쯤인지 쉘에 찍는다
+            flag_500ms = False
             print("거리", int(cm), "cm -> 단계", level, "-> duty", duty, "|", idx + 1, "/", len(school_bell), school_bell[idx][0])
 except KeyboardInterrupt:                       # 정지 버튼(Ctrl + C)을 누르면 여기로 온다
     pass

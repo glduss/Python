@@ -13,25 +13,25 @@ trigger.value(0)                                # value() 메서드 : 핀 값을
 
 # ---- 내가 바꾸는 값 (s2_거리_소리.py 와 같다) ----
 NEAR_CM = 5
-FAR_CM = 40
+FAR_CM = 60
 LEVELS = 20
 DUTY_TABLE = [10, 12, 13, 15, 18, 20, 24, 27, 31, 36, 42, 48, 55, 64, 73, 85, 98, 113, 130, 150]
 
 # ---- 인터럽트 깃발 : 알람 ----
 ms = 0
-flag_10 = False
-flag_50 = False
-flag_500 = False
+flag_10ms = False
+flag_50ms = False
+flag_500ms = False
 
 def tick(t):
-    global ms, flag_10, flag_50, flag_500       # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
+    global ms, flag_10ms, flag_50ms, flag_500ms       # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
     ms += 1
     if ms % 10 == 0:
-        flag_10 = True
+        flag_10ms = True
     if ms % 50 == 0:
-        flag_50 = True
+        flag_50ms = True
     if ms % 500 == 0:
-        flag_500 = True
+        flag_500ms = True
 
 def get_distance_cm():           # 교재 5-3 _2 와 같은 함수 : 못 읽으면 0
     trigger.value(0)                            # value(0) : 끈 상태에서 시작
@@ -67,22 +67,23 @@ tmr.init(period=1, mode=Timer.PERIODIC, callback=tick)
 
 try:
     while True:
-        if flag_10:                              # 10 ms : 소리 크기를 부저에 반영한다
-            flag_10 = False
+        if flag_10ms:                              # 10 ms : 소리 크기를 부저에 반영한다
+            flag_10ms = False
             if beep_on:
                 buzzer.duty(duty)               # duty() 메서드 : 소리 크기를 정한다 (켜짐)
             else:
                 buzzer.duty(0)                  # duty(0) : 소리를 끈다
-        if flag_50:                              # 50 ms : 거리를 잰다
-            flag_50 = False
+        if flag_50ms:                              # 50 ms : 거리를 잰다
+            flag_50ms = False
             cm = get_distance_cm()
             if cm != 0:                          # 0 은 못 읽은 것 : 이전 단계를 그대로 쓴다
                 level = distance_level(cm)
                 duty = DUTY_TABLE[level]
-        if flag_500:                             # 500 ms : 삑을 켜고 끄고, 쉘에 찍는다
-            flag_500 = False
+        if flag_500ms:                             # 500 ms : 삑을 켜고 끄고, 쉘에 찍는다
+            flag_500ms = False
             beep_on = not beep_on
             print("거리", int(cm), "cm -> 단계", level, "-> duty", duty)
+        
 except KeyboardInterrupt:                       # 정지 버튼(Ctrl + C)을 누르면 여기로 온다
     pass
 finally:                                        # 끝날 때 꼭 실행된다 : 부저와 타이머를 정리한다

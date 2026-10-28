@@ -15,19 +15,22 @@ DUTY_TABLE = [10, 12, 13, 15, 18, 20, 24, 27, 31, 36, 42, 48, 55, 64, 73, 85, 98
 
 # ---- 인터럽트 깃발 : 알람 ----
 ms = 0                           # 켠 뒤 지난 ms (인터럽트만 올린다)
-flag_10 = False
-flag_100 = False
-flag_500 = False
+flag_10ms = False
+flag_100ms = False
+flag_250ms = False
+flag_500ms = False
 
 def tick(t):                     # 1 ms 마다 저절로 불린다
-    global ms, flag_10, flag_100, flag_500      # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
+    global ms, flag_10ms, flag_100ms, flag_250ms, flag_500ms      # global : 이 함수 안에서 바깥 변수의 값을 바꾼다고 알린다
     ms += 1
     if ms % 10 == 0:
-        flag_10 = True
+        flag_10ms = True
     if ms % 100 == 0:
-        flag_100 = True
+        flag_100ms = True
+    if ms % 250 == 0:
+        flag_250ms = True
     if ms % 500 == 0:
-        flag_500 = True
+        flag_500ms = True
 
 def light_level(value):          # s1 과 같은 함수
     level = (value - LIGHT_MIN) * LEVELS // (LIGHT_MAX - LIGHT_MIN)
@@ -49,19 +52,19 @@ tmr.init(period=1, mode=Timer.PERIODIC, callback=tick)
 
 try:
     while True:
-        if flag_10:                              # 10 ms : 소리 크기를 부저에 반영한다
-            flag_10 = False
+        if flag_10ms:                              # 10 ms : 소리 크기를 부저에 반영한다
+            flag_10ms = False
             if beep_on:
                 buzzer.duty(duty)               # duty() 메서드 : 소리 크기를 정한다 (켜짐)
             else:
                 buzzer.duty(0)                  # duty(0) : 소리를 끈다
-        if flag_100:                             # 100 ms : 밝기를 읽는다
-            flag_100 = False
+        if flag_100ms:                             # 100 ms : 밝기를 읽는다
+            flag_100ms = False
             value = cds_sensor.read()           # read() 메서드 : 밝기를 숫자(0~4095)로 읽는다
             level = light_level(value)
             duty = DUTY_TABLE[level]
-        if flag_500:                             # 500 ms : 삑을 켜고 끄고, 쉘에 찍는다
-            flag_500 = False
+        if flag_500ms:                             # 500 ms : 삑을 켜고 끄고, 쉘에 찍는다
+            flag_500ms = False
             beep_on = not beep_on
             print("조도", value, "-> 단계", level, "-> duty", duty)
 except KeyboardInterrupt:                       # 정지 버튼(Ctrl + C)을 누르면 여기로 온다
