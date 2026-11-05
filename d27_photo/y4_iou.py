@@ -1,8 +1,8 @@
 from ultralytics import YOLO            # ultralytics 도구 상자에서 YOLO 하나만 꺼낸다
 
 # ---- 내가 바꾸는 값 ----
-PHOTO = "zoo.jpg"                    # 같은 폴더에 있는 사진 이름 (따옴표 안에 쓴다)
-CONF = 0.25                             # 자신감 기준 : 자신감이 이 숫자보다 낮은 네모는 버린다 (0 ~ 1 사이)
+PHOTO = "moto.jpg"                    # 같은 폴더에 있는 사진 이름 (따옴표 안에 쓴다)
+CONF = 0.5                               # 자신감 기준 : 자신감이 이 숫자보다 낮은 네모는 버린다 (0 ~ 1 사이)
 IOU = 0.95                               # 겹침 기준 : 네모 둘이 이 숫자 이상 겹치면 같은 물체로 보고 자신감 높은 쪽만 남긴다 (0 ~ 1 사이)
 
 model = YOLO("yolo26n.pt")              # 가장 작은 YOLO 파일을 불러와 model 이라는 이름을 붙인다
@@ -15,5 +15,5 @@ for box in result.boxes:                # 남은 네모를 하나씩 꺼낸다
     confidence = float(box.conf[0])             # 이 네모의 자신감 (0 ~ 1 사이 소수)
     print("   ", name, round(confidence, 2))    # 이름과 자신감을 소수 둘째 자리까지 쓴다
 
-result.save("yolo_iou_zoo_iou0.95.jpg")             # 네모를 그린 사진을 파일로 저장한다
-print("yolo_iou_zoo_iou0.95.jpg 로 저장했다")
+result.save("yolo_iou_moto_iou0.95_conf0.5.jpg")             # 네모를 그린 사진을 파일로 저장한다
+print("yolo_iou_moto_iou0.95_conf0.5.jpg 로 저장했다")
