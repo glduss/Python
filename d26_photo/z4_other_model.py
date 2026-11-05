@@ -2,7 +2,7 @@ from ultralytics import YOLO
 
 # ---- 내가 바꾸는 값 ----
 PHOTO = "street.jpg"                    # 같은 폴더에 있는 사진 이름 (따옴표 안에 쓴다) : 다음에는 "desk.jpg" 로도 해 본다
-MODEL = "yolo26n.pt"                    # 모델 파일 : "yolo26n.pt" (80가지) 또는 "yolov8n-oiv7.pt" (601가지, 처음 쓸 때 자동으로 내려받는다)
+MODEL = "yolov8n-oiv7.pt"                    # 모델 파일 : "yolo26n.pt" (80가지) 또는 "yolov8n-oiv7.pt" (601가지, 처음 쓸 때 자동으로 내려받는다)
 CONF = 0.25                             # 자신감 기준
 
 model = YOLO(MODEL)                     # 고른 모델 파일을 불러와 model 이라는 이름을 붙인다
