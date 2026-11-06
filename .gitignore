@@ -6,3 +6,6 @@ __pycache__/
 # PyCharm·가상환경
 .venv/
 .idea/
+
+# YOLO 결과 폴더(영상 속 사람 얼굴 보호)
+runs/
