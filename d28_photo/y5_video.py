@@ -8,6 +8,7 @@ WANT = "person"                         # 세고 싶은 이름 (따옴표 안에
 model = YOLO("yolo26n.pt")              # 가장 작은 YOLO 파일을 불러와 model 이라는 이름을 붙인다
 results = model(VIDEO, conf=CONF, stream=True, save=True, verbose=False)   # 영상을 사진(프레임)이 줄줄이 이어진 것으로 보고 한 장씩 답을 받는다
 
+frame_s = 0
 frame = 0                               # 지금까지 본 사진(프레임)의 수
 total = 0                               # 지금까지 센 WANT 의 합
 most = 0                                # 한 장에서 가장 많이 센 수
@@ -20,8 +21,10 @@ for result in results:                  # 영상 속 사진을 한 장씩 꺼낸
     total = total + count               # 합에 더한다
     if count > most:                    # 지금까지 가장 많으면
         most = count                    # 가장 많이 센 수를 바꾼다
+        frame_s = frame
     frame = frame + 1                   # 다음 사진으로 간다
 
 print("영상 속 사진(프레임)의 수 :", frame)
+print("가장", WANT, "가 많았던 사진(프레임)", round((frame_s / 24), 1), "초")
 print(WANT, "한 장에서 가장 많았던 수 :", most, "개")
 print("사진 한 장 평균 :", round(total / frame, 1), "개")
