@@ -6,16 +6,17 @@ from ultralytics import YOLO
 # D30 의 구역 + D31 의 ID : ID 마다 구역 안에 머문 사진(프레임) 장수를 장부에 적습니다.
 
 # ---- 내가 바꾸는 값 ----
-VIDEO = "tokyo_video.mp4"
+VIDEO = "tokyo.mp4"
 CONF = 0.15
 WANT = "person"
 ZX1 = 0                               # 구역: 왼쪽 위 점
 ZY1 = 0
 ZX2 = 1900                               # 구역: 오른쪽 아래 점
 ZY2 = 1000
-STOP = 240                              # 사진(프레임)을 이 수만큼 보면 멈춘다 (240 = 영상 끝까지)
+STOP = 120                              # 사진(프레임)을 이 수만큼 보면 멈춘다 (240 = 영상 끝까지)
 FPS = 24                                # 이 영상은 1초에 사진 약 24장
 SHORT = 12                              # 구역 안에 이 장수보다 적게 있던 ID 는 따로 표시 (12장 = 약 0.5초)
+target_id = 3
 from d31_video_output import make_video_path, get_video_fps, save_video_frame
 OUTPUT_VIDEO = make_video_path("y9_dwell")
 VIDEO_FPS = get_video_fps(VIDEO)
@@ -54,10 +55,10 @@ print("---- ID 별 구역 안 장수 (구역에 들어온 순서) ----")
 short_ids = 0
 for pid in stay:
     sec = round(stay[pid] / FPS, 1)     # 프레임 수를 초로 환산
-    if stay[pid] < SHORT:
-        short_ids = short_ids + 1
-        print("ID", pid, ":", stay[pid], "장, 약", sec, "초  <- 짧다: ID 가 바뀐 조각일 수 있다")
-    else:
+    if pid == target_id:
+    #     short_ids = short_ids + 1
+    #     print("ID", pid, ":", stay[pid], "장, 약", sec, "초  <- 짧다: ID 가 바뀐 조각일 수 있다")
+    # else:
         print("ID", pid, ":", stay[pid], "장, 약", sec, "초")
 
 print("사진", frame, "장 / 구역에 들어온 서로 다른 ID", len(stay), "개 / 짧게 머문 ID", short_ids, "개")
