@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 
 # ---- 내가 바꾸는 값 ----
-VIDEO = "nagoya.mp4"
+VIDEO = "tokyo_video.mp4"
 CONF = 0.25
 WANT = "person"
 from d31_video_output import make_video_path, get_video_fps, save_video_frame

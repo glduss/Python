@@ -23,7 +23,7 @@ def get_video_fps(video_path):
 def save_video_frame(writer, output_path, frame, fps, zone=None):
     if zone is not None:
         x1, y1, x2, y2 = zone
-        cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 255), 3)
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 0, 255), 3)
     if writer is None:
         height, width = frame.shape[:2]
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")

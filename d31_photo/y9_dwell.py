@@ -6,13 +6,13 @@ from ultralytics import YOLO
 # D30 의 구역 + D31 의 ID : ID 마다 구역 안에 머문 사진(프레임) 장수를 장부에 적습니다.
 
 # ---- 내가 바꾸는 값 ----
-VIDEO = "street.mp4"
-CONF = 0.25
+VIDEO = "tokyo_video.mp4"
+CONF = 0.15
 WANT = "person"
-ZX1 = 300                               # 구역: 왼쪽 위 점
-ZY1 = 300
-ZX2 = 900                               # 구역: 오른쪽 아래 점
-ZY2 = 700
+ZX1 = 0                               # 구역: 왼쪽 위 점
+ZY1 = 0
+ZX2 = 1900                               # 구역: 오른쪽 아래 점
+ZY2 = 1000
 STOP = 240                              # 사진(프레임)을 이 수만큼 보면 멈춘다 (240 = 영상 끝까지)
 FPS = 24                                # 이 영상은 1초에 사진 약 24장
 SHORT = 12                              # 구역 안에 이 장수보다 적게 있던 ID 는 따로 표시 (12장 = 약 0.5초)
@@ -44,6 +44,7 @@ for result in results:
                 else:                               # 처음 본 ID
                     stay[pid] = 1                   # 첫 프레임 기록
     writer = save_video_frame(writer, OUTPUT_VIDEO, result.plot(), VIDEO_FPS, zone=(ZX1, ZY1, ZX2, ZY2))
+
     print("프레임", frame, "번째: 구역 안 ID", inside_ids)
     if frame == STOP:                   # STOP 장을 봤으면
         break                           # 되풀이를 멈춘다
