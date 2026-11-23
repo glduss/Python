@@ -7,7 +7,7 @@ from ultralytics import YOLO
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 
-PHOTO = "sample_photos/plate_01.jpg"
+PHOTO = "sample_photos/plate_03.jpg"
 
 car_model = YOLO("yolo26n.pt")
 plate_model = YOLO("plate_best.pt")
