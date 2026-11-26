@@ -5,7 +5,7 @@ from ultralytics import YOLO
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 NUMBER = 1
-PHOTO_DIR = "d40_photo/test_images"
+PHOTO_DIR = "test_images"
 if not os.path.isdir(PHOTO_DIR):
     raise FileNotFoundError("test_images 폴더가 없습니다.")
 photo_names = sorted(name for name in os.listdir(PHOTO_DIR)
@@ -16,7 +16,7 @@ if not 1 <= NUMBER <= len(photo_names):
     raise ValueError(f"NUMBER는 1부터 {len(photo_names)} 사이여야 합니다.")
 PHOTO = os.path.join(PHOTO_DIR, photo_names[NUMBER - 1])
 models = [("base", YOLO("yolo26n.pt")), ("mine", YOLO("best.pt"))]
-os.makedirs("results", exist_ok=True)
+os.makedirs("d40_photo/results", exist_ok=True)
 print("사진 번호:", NUMBER, "/", len(photo_names), photo_names[NUMBER - 1])
 for label, model in models:
     saved_result = None
@@ -28,7 +28,7 @@ for label, model in models:
             print(" ", name, f"점수 {float(box.conf):.2f}")
         if threshold == 0.25:
             saved_result = result
-    output = os.path.join("results", f"{label}_{NUMBER}.jpg")
+    output = os.path.join("d40_photo/results", f"{label}_{NUMBER}.jpg")
     if not cv2.imwrite(output, saved_result.plot()):
         raise OSError("결과 그림을 저장하지 못했습니다: " + output)
     print("저장:", output)

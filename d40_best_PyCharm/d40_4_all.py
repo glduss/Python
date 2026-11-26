@@ -4,7 +4,7 @@ from ultralytics import YOLO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-PHOTO_DIR = "d40_photo/test_images"
+PHOTO_DIR = "test_images"
 if not os.path.isdir(PHOTO_DIR):
     raise FileNotFoundError("test_images 폴더가 없습니다.")
 photo_names = sorted(name for name in os.listdir(PHOTO_DIR)
@@ -13,9 +13,9 @@ if not photo_names:
     raise FileNotFoundError("test_images 폴더에 JPG, JPEG, PNG 사진이 없습니다.")
 models = [("base", YOLO("yolo26n.pt")), ("mine", YOLO("best.pt"))]
 run_number = 1
-while os.path.exists(os.path.join("results", f"run_{run_number:02d}")):
+while os.path.exists(os.path.join("d40_photo/results", f"run_{run_number:02d}")):
     run_number += 1
-run_dir = os.path.join("results", f"run_{run_number:02d}")
+run_dir = os.path.join("d40_photo/results", f"run_{run_number:02d}")
 os.makedirs(run_dir)
 found = {"base": 0, "mine": 0}
 for NUMBER, photo_name in enumerate(photo_names, start=1):
