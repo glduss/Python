@@ -15,9 +15,9 @@ if not photo_names:
 if not 1 <= NUMBER <= len(photo_names):
     raise ValueError(f"NUMBER는 1부터 {len(photo_names)} 사이여야 합니다.")
 PHOTO = os.path.join(PHOTO_DIR, photo_names[NUMBER - 1])
-WEIGHT = "my_best.pt"
+WEIGHT = "shibaface.pt"
 model = YOLO(WEIGHT)
-result = model.predict(PHOTO, conf=0.25, verbose=False)[0]
+result = model.predict(PHOTO, conf=0.6, verbose=False)[0]
 print("사진 번호:", NUMBER, "/", len(photo_names), photo_names[NUMBER - 1])
 for box in result.boxes:
     print(model.names[int(box.cls)], f"점수 {float(box.conf):.2f}")
