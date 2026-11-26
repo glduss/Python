@@ -4,7 +4,7 @@ from ultralytics import YOLO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-PHOTO_DIR = "test_images"
+PHOTO_DIR = "d40_photo/test_images"
 if not os.path.isdir(PHOTO_DIR):
     raise FileNotFoundError("test_images 폴더가 없습니다.")
 photo_names = sorted(name for name in os.listdir(PHOTO_DIR)

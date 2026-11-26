@@ -5,7 +5,7 @@ from ultralytics import YOLO
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 NUMBER = 1
-PHOTO_DIR = "test_images"
+PHOTO_DIR = "d40_photo/test_images"
 if not os.path.isdir(PHOTO_DIR):
     raise FileNotFoundError("test_images 폴더가 없습니다.")
 photo_names = sorted(name for name in os.listdir(PHOTO_DIR)
@@ -15,7 +15,7 @@ if not photo_names:
 if not 1 <= NUMBER <= len(photo_names):
     raise ValueError(f"NUMBER는 1부터 {len(photo_names)} 사이여야 합니다.")
 PHOTO = os.path.join(PHOTO_DIR, photo_names[NUMBER - 1])
-WEIGHT = "yolo26n.pt"
+WEIGHT = "best.pt"
 model = YOLO(WEIGHT)
 result = model.predict(PHOTO, conf=0.25, verbose=False)[0]
 print("사진 번호:", NUMBER, "/", len(photo_names), photo_names[NUMBER - 1])
