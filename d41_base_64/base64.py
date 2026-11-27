@@ -7,7 +7,7 @@ import undetected_chromedriver as uc
 from selenium.webdriver.common.by import By
 
 # 1. 수집 설정값 (실습 시 원하는 검색어와 목표 수량으로 변경)
-query = "아이오닉 3"
+query = "안전모"
 target_count = 200
 output_dir = f"dataset/{query}_thumb"
 os.makedirs(output_dir, exist_ok=True)
@@ -18,7 +18,7 @@ options.add_argument("--window-size=1400,900")
 driver = uc.Chrome(options=options)
 
 # 3. 구글 이미지 검색 페이지 접속 (udm=2: 이미지 검색 탭)
-search_url = f"https://www.google.com/search?q={query}&udm=2"
+search_url = fsearch_url = f"https://search.naver.com/search.naver?where=image&query={query}"
 driver.get(search_url)
 time.sleep(2)
 
