@@ -3,7 +3,7 @@ import time
 import cv2
 from ultralytics import YOLO
 
-URL = "http://192.168.1.223/stream"
+URL = "http://192.168.1.197:8080/video"
 model = YOLO("yolo26n-pose.pt")
 
 def save_event(raised):
